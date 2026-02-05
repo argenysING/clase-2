@@ -1,1 +1,35 @@
+carreras = ("Ingeniería de Software", "Contabilidad", "Derecho")
 
+personas = [
+    ("Juan", "Pérez", 38, 0),
+    ("Carlos", "Santana", 29, 1),
+    ("Raúl", "Sosa", 19, 2)
+]
+
+estudiantes = []
+
+# 1. Solicitar datos a 5 usuarios
+for i in range(5):
+    print(f" Registro del estudiante {i+1} ")
+    nombre = input("Nombre: ")
+    apellido = input("Apellido: ")
+    edad = int(input("Edad: "))
+    carrera = int(input("Carrera (0: Software, 1: Contabilidad, 2: Derecho): "))
+    
+    nuevo_estudiante = (nombre, apellido, edad, carrera)
+    personas.append(nuevo_estudiante)
+
+for p in personas:
+    nombre_carrera = carreras[p[3]]
+    
+    diccionario_estudiante = {
+        "nombre": p[0],
+        "apellido": p[1],
+        "edad": p[2],
+        "carrera": nombre_carrera
+    }
+    estudiantes.append(diccionario_estudiante)
+
+print("\n--- Lista Final de Estudiantes ---")
+for e in estudiantes:
+    print(f"{e['nombre']} {e['apellido']} tiene {e['edad']} años  y estudia {e['carrera']}")
